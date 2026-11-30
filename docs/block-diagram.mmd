@@ -1,3 +1,4 @@
+%%{init: {'theme':'base','themeVariables':{'background':'#0d0a16','primaryTextColor':'#ece8f6','lineColor':'#9a92b2','edgeLabelBackground':'#0d0a16','clusterBkg':'#141022'}}}%%
 flowchart TB
     subgraph PWR["Power"]
         direction LR
@@ -24,15 +25,15 @@ flowchart TB
     CTRL -->|"STEP / DIR / EN + shared UART<br/>to both drivers"| MOT
     PWR ==>|"5–20 V motor rail"| MOT
 
-    classDef power fill:#fff4e5,stroke:#d97706,color:#1f2937
-    classDef ctrl fill:#ede9fe,stroke:#7c3aed,color:#1f2937
-    classDef motion fill:#e0f2fe,stroke:#0284c7,color:#1f2937
+    classDef power fill:#2a1a08,stroke:#f59e0b,color:#fde7c4
+    classDef ctrl fill:#221640,stroke:#a78bfa,color:#ece8f6
+    classDef motion fill:#0b2233,stroke:#38bdf8,color:#d7f0ff
     class USB,PD,VM,BUCK,V33 power
     class SWD,MCU,WIFI ctrl
     class D1,D2,M1,M2 motion
-    style PWR fill:#fffbf5,stroke:#f59e0b
-    style CTRL fill:#faf8ff,stroke:#8b5cf6
-    style MOT fill:#f5fbff,stroke:#38bdf8
-    linkStyle 8,11 stroke:#d97706,stroke-width:3px
-    linkStyle 9 stroke:#7c3aed,stroke-width:2px
-    linkStyle 10 stroke:#0284c7,stroke-width:2px
+    style PWR fill:#140f0a,stroke:#b45309,color:#fbbf24
+    style CTRL fill:#120d20,stroke:#7c3aed,color:#c4b5fd
+    style MOT fill:#0a131b,stroke:#0369a1,color:#7dd3fc
+    linkStyle 8,11 stroke:#f59e0b,stroke-width:3px
+    linkStyle 9 stroke:#a78bfa,stroke-width:2px
+    linkStyle 10 stroke:#38bdf8,stroke-width:2px
