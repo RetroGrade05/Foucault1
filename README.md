@@ -29,7 +29,7 @@ This is rev 1. It was my first board with more than two layers, designed in Alti
 
 ## Block diagram
 
-![Block diagram: power, control and motion](docs/block-diagram.png)
+![Block diagram: power, control and motion](docs/block-diagram-dark.png)
 
 <sub>Source: [`docs/block-diagram.mmd`](docs/block-diagram.mmd) (Mermaid).</sub>
 
