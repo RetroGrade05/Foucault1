@@ -30,22 +30,44 @@ This is rev 1. It was my first board with more than two layers, designed in Alti
 ## Block diagram
 
 ```mermaid
-flowchart LR
-    USB[USB-C] --> PD[STUSB4500<br>PD sink]
-    PD -->|P-FET switch| VM[Motor rail<br>5-20 V]
-    VM --> BUCK[TPS54202<br>buck]
-    BUCK --> V33[3.3 V]
-    VM --> D1[TMC2209<br>axis 1]
-    VM --> D2[TMC2209<br>axis 2]
-    V33 --> MCU[STM32H562]
-    MCU -->|STEP / DIR / EN| D1
-    MCU -->|STEP / DIR / EN| D2
-    MCU <-->|single-wire UART| D1
-    MCU <-->|single-wire UART| D2
-    MCU <-->|I2C| PD
-    MCU <-->|SPI + UART| WIFI[ST67W611M1<br>Wi-Fi 6 / BLE]
-    D1 --> M1((Pan motor))
-    D2 --> M2((Tilt motor))
+flowchart TB
+    subgraph PWR["Power"]
+        direction LR
+        USB["USB-C<br/>input"] --> PD["STUSB4500<br/>PD sink"]
+        PD -->|"P-FET<br/>switch"| VM["Motor rail<br/>5–20 V"]
+        VM --> BUCK["TPS54202<br/>buck"]
+        BUCK --> V33["3.3 V<br/>logic rail"]
+    end
+
+    subgraph CTRL["Control"]
+        direction LR
+        SWD["SWD<br/>pogo pads"] -.-> MCU["STM32H562<br/>Cortex-M33"]
+        MCU <-->|"SPI + UART"| WIFI["ST67W611M1<br/>Wi-Fi 6 / BLE"]
+    end
+
+    subgraph MOT["Motion"]
+        direction LR
+        D1["TMC2209<br/>pan driver"] --> M1(("Pan<br/>motor"))
+        D2["TMC2209<br/>tilt driver"] --> M2(("Tilt<br/>motor"))
+    end
+
+    PWR ==>|"3.3 V to MCU and radio"| CTRL
+    PWR <-.->|"I2C: MCU configures PD sink"| CTRL
+    CTRL -->|"STEP / DIR / EN + shared UART<br/>to both drivers"| MOT
+    PWR ==>|"5–20 V motor rail"| MOT
+
+    classDef power fill:#fff4e5,stroke:#d97706,color:#1f2937
+    classDef ctrl fill:#ede9fe,stroke:#7c3aed,color:#1f2937
+    classDef motion fill:#e0f2fe,stroke:#0284c7,color:#1f2937
+    class USB,PD,VM,BUCK,V33 power
+    class SWD,MCU,WIFI ctrl
+    class D1,D2,M1,M2 motion
+    style PWR fill:#fffbf5,stroke:#f59e0b
+    style CTRL fill:#faf8ff,stroke:#8b5cf6
+    style MOT fill:#f5fbff,stroke:#38bdf8
+    linkStyle 8,11 stroke:#d97706,stroke-width:3px
+    linkStyle 9 stroke:#7c3aed,stroke-width:2px
+    linkStyle 10 stroke:#0284c7,stroke-width:2px
 ```
 
 ## How it works
